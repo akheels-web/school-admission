@@ -1,0 +1,72 @@
+:root {
+  /* Vibrant Premium Palette (School Admission Theme) */
+  --primary-violet: #6D28D9;
+  --primary-violet-light: #8B5CF6;
+  --primary-violet-dark: #4C1D95;
+  
+  --accent-yellow: #FBBF24;
+  --accent-yellow-light: #FDE68A;
+  
+  --background-light: #F8F7FB;
+  --foreground-light: #1F2937;
+  
+  --background-dark: #0F0C1B;
+  --foreground-dark: #F3F4F6;
+  
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
+  
+  --surface: #FFFFFF;
+  --surface-border: #E5E7EB;
+
+  --font-primary: 'Outfit', 'Inter', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--background-dark);
+    --foreground: var(--foreground-dark);
+    --surface: #1E1B2E;
+    --surface-border: #374151;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Micro-animations & Transitions Utility */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glassmorphism Surface Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    background: rgba(30, 27, 46, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}

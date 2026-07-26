@@ -1,0 +1,137 @@
+/* Payload CMS Theme Overrides for EduPremium */
+
+:root {
+  /* Vibrant Violet Primary Color */
+  --theme-primary-50: #F5F3FF;
+  --theme-primary-100: #EDE9FE;
+  --theme-primary-200: #DDD6FE;
+  --theme-primary-300: #C4B5FD;
+  --theme-primary-400: #A78BFA;
+  --theme-primary-500: #6D28D9;
+  --theme-primary-600: #5B21B6;
+  --theme-primary-700: #4C1D95;
+  --theme-primary-800: #3B0764;
+  --theme-primary-900: #2E1065;
+}
+
+/* Force dark violet background on auth pages using Payload 3 classes */
+html:has(.create-first-user),
+html:has(.login) {
+  background: linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%) !important;
+  min-height: 100vh;
+}
+
+body:has(.create-first-user),
+body:has(.login) {
+  background: transparent !important;
+}
+
+/* Premium Glassmorphism Wrapper for Auth Forms - OPAL SHAPE */
+.create-first-user, .login {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px) !important;
+  border-radius: 3rem !important; /* Extremely rounded for opal shape */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  padding: 4rem 3.5rem !important;
+  max-width: 550px !important;
+  width: 100%;
+  margin: 4rem auto !important;
+}
+
+/* Headings inside auth */
+.create-first-user h1, .login h1 {
+  color: #6D28D9 !important;
+  font-weight: 900 !important;
+  font-size: 2.5rem !important;
+  margin-bottom: 0.5rem !important;
+  text-align: center !important;
+}
+
+.create-first-user p, .login p {
+  color: #4B5563 !important;
+  font-size: 1.1rem !important;
+  margin-bottom: 2.5rem !important;
+  text-align: center !important;
+}
+
+/* Form Spacing Improvements */
+.create-first-user form, .login form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem !important; /* Wider spacing */
+}
+
+/* Hide field margins since we use flex gap */
+.create-first-user .field-type, .login .field-type {
+  margin-bottom: 0 !important;
+}
+
+/* Inputs styling - OPAL SHAPE */
+.create-first-user .field-type > .input-wrapper > input, 
+.login .field-type > .input-wrapper > input,
+.create-first-user input[type="text"]:not([id^="react-select"]), 
+.create-first-user input[type="email"], 
+.create-first-user input[type="password"], 
+.login input[type="email"],
+.login input[type="password"],
+.create-first-user .react-select__control, .login .react-select__control,
+.create-first-user .rs__control, .login .rs__control {
+  border-radius: 9999px !important; /* Perfect Pill/Opal Shape */
+  border: 2px solid #E5E7EB !important;
+  padding: 1rem 1.5rem !important;
+  font-size: 1.05rem !important;
+  background: #F9FAFB !important;
+  color: #111827 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+
+/* Fix inner input of react-select to NOT have borders or padding */
+.react-select__input-container input,
+.rs__input-container input {
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.create-first-user .react-select__control, .login .react-select__control,
+.create-first-user .rs__control, .login .rs__control {
+  padding: 0.2rem 1rem !important;
+}
+
+.create-first-user input:focus, .login input:focus,
+.create-first-user .react-select__control--is-focused, .login .react-select__control--is-focused,
+.create-first-user .rs__control--is-focused, .login .rs__control--is-focused {
+  border-color: #6D28D9 !important;
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.15) !important;
+  background: #FFFFFF !important;
+  outline: none !important;
+}
+
+/* Beautiful Accent Button - OPAL SHAPE */
+.create-first-user button[type="submit"], .login button[type="submit"],
+body .btn--style-primary {
+  background: #FBBF24 !important;
+  color: #1F2937 !important;
+  border: none !important;
+  border-radius: 9999px !important; /* Perfect Pill/Opal Shape */
+  font-weight: 900 !important;
+  font-size: 1.2rem !important;
+  padding: 1.2rem !important;
+  margin-top: 1rem !important;
+  box-shadow: 0 4px 14px rgba(251, 191, 36, 0.4) !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.create-first-user button[type="submit"]:hover, .login button[type="submit"]:hover,
+body .btn--style-primary:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.6) !important;
+}
